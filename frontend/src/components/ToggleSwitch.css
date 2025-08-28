@@ -1,0 +1,108 @@
+:root {
+  /* Default light theme variables */
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --cards-bg: #ffffff;
+  --cards-shadow: rgba(0,0,0,0.3);
+  --button-bg: #4a90e2;
+  --button-color: #fff;
+}
+
+body.light-mode {
+  --bg-color: #ffffff;
+  --text-color: #ffffff;
+  --cards-bg: #ffffff;
+  --cards-shadow: rgba(0,0,0,0.3);
+  --button-bg: #4a90e2;
+  --button-color: #fff;
+  --text:white;
+  background-color: var(--bg-color);
+}
+
+body.dark-mode {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --cards-bg: rgba(0, 0, 0, 0.9);
+  --cards-shadow: rgba(0,0,0,0.9);
+  --button-bg: #235fa0;
+  --button-color: #ddd;
+  --text:black;
+  background-color: var(--bg-color);
+}
+
+
+.toggle-switch {
+  position: relative;
+  width: 50px;
+  display: inline-block;
+  user-select: none;
+}
+
+.toggle-switch-checkbox {
+  display: none;
+}
+
+.toggle-switch-label {
+  display: block;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 20px;
+  background-color: var(--text-color);
+  height: 26px;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.toggle-switch-inner {
+  display: block;
+  width: 200%;
+  margin-left: -100%;
+  transition: margin 0.3s ease-in 0s;
+}
+
+.toggle-switch-inner:before,
+.toggle-switch-inner:after {
+  float: left;
+  width: 50%;
+  height: 26px;
+  line-height: 26px;
+  font-size: 14px;
+  color: var(--bg-color);
+  font-weight: bold;
+  box-sizing: border-box;
+}
+
+.toggle-switch-inner:before {
+  padding-left: 10px;
+  background-color: var(--text);
+}
+
+.toggle-switch-inner:after {
+  padding-right: 10px;
+  background-color: var(--text);
+  text-align: right;
+}
+
+.toggle-switch-switch {
+  display: block;
+  width: 22px;
+  height: 22px;
+  background: var(--text);
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left 0.3s ease;
+}
+
+.toggle-switch-checkbox:checked + .toggle-switch-label {
+  background-color: var(--button-color);
+}
+
+.toggle-switch-checkbox:checked + .toggle-switch-label .toggle-switch-inner {
+  margin-left: 0;
+}
+
+.toggle-switch-checkbox:checked + .toggle-switch-label .toggle-switch-switch {
+  left: 26px;
+}
